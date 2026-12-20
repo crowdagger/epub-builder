@@ -1,6 +1,14 @@
 ChangeLog
 ==========
 
+0.9.0 (2026-12-20
+======================
+* Fix NCX spec-compliances issues (mosaic-roll)
+* Don't render landmarks in toc.xhtml (mosaic-roll)
+* Fix page direction (mosaic-roll)
+* Add publisher Metadata (jlucfarias)
+* Add MetatadaKey enum to check keys are correct at compile time (jlucfarias)
+
 0.8.3 (2026-04-10)
 =======================
 * Add supports for multiple languages (MateuSai)
