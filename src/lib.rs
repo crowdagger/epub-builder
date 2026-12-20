@@ -21,6 +21,7 @@
 //! ```rust
 //! use epub_builder::EpubBuilder;
 //! use epub_builder::EpubContent;
+//! use epub_builder::MetadataKey;
 //! use epub_builder::ReferenceType;
 //! use epub_builder::Result;
 //! use epub_builder::TocElement;
@@ -46,8 +47,8 @@
 //!     let mut builder = EpubBuilder::new(ZipLibrary::new()?)?;
 //!     // Set some metadata
 //!     builder
-//!         .metadata("author", "Joan Doe")?
-//!         .metadata("title", "Dummy Book <T>")?
+//!         .metadata(Metadatakey::Author, "Joan Doe")?
+//!         .metadata(MetadataKey::Title, "Dummy Book <T>")?
 //!         // Set the stylesheet (create a "stylesheet.css" file in EPUB that is used by some generated files)
 //!         .stylesheet(dummy_css.as_bytes())?
 //!         // Add a image cover file
@@ -169,6 +170,7 @@ mod zip_library;
 
 pub use epub::EpubBuilder;
 pub use epub::EpubVersion;
+pub use epub::MetadataKey;
 pub use epub::MetadataOpf;
 pub use epub::MetadataOpfV3;
 pub use epub::PageDirection;
