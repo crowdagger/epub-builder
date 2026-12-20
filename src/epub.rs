@@ -610,7 +610,6 @@ impl<Z: Zip> EpubBuilder<Z> {
             MetadataKey::License => self.metadata.license = Some(value.into()),
             MetadataKey::TocName => self.metadata.toc_name = value.into(),
             MetadataKey::Publisher => self.metadata.publisher = Some(value.into()),
-            s => Err(crate::Error::InvalidMetadataError(s.to_string()))?,
         }
         Ok(self)
     }
