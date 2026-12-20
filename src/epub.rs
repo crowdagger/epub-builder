@@ -306,11 +306,12 @@ pub enum MetadataKey {
 
 impl MetadataKey {
     /// Every key, in order of declaration. [`FromStr`] relies on it to find a key from its string.
-    const ALL: [MetadataKey;8] = [
+    const ALL: [MetadataKey;9] = [
         MetadataKey::Author,
         MetadataKey::Title,
         MetadataKey::Lang,
         MetadataKey::Generator,
+        MetadataKey::Description,
         MetadataKey::Subject,
         MetadataKey::License,
         MetadataKey::TocName,
@@ -1103,7 +1104,10 @@ impl<Z: Zip> EpubBuilder<Z> {
         Ok(res)
     }
 
-    /// Render nav.xhtml    
+    /// Render nav.xhtml
+    ///
+    /// This method is also used in the inline TOC, so you need to pass another boolean to show landmarks or not.
+    /// It should be set to true to generate nav.xhtml, but to false to generate inline table of contents.
     fn render_nav(&mut self, numbered: bool, show_landmarks: bool) -> Result<Vec<u8>> {
         let content = self.toc.render(numbered, self.escape_html);
         let mut landmarks: Vec<String> = Vec::new();
@@ -1258,6 +1262,9 @@ mod tests {
     }
 
     fn opf(builder: &mut EpubBuilder<NullZip>) -> String {
+        if builder.metadata.uuid.is_none() {
+            builder.set_uuid(uuid::Uuid::new_v4());
+        }
         String::from_utf8(builder.render_opf().unwrap()).unwrap()
     }
 
@@ -1265,7 +1272,7 @@ mod tests {
     fn render_all(builder: &mut EpubBuilder<NullZip>) -> String {
         builder.set_uuid(uuid::Uuid::nil());
         builder.set_modified_date(chrono::DateTime::UNIX_EPOCH);
-        let nav = builder.render_nav(true).unwrap();
+        let nav = builder.render_nav(true, true).unwrap();
         let ncx = builder.render_toc().unwrap();
         format!(
             "{}\n{}\n{}",

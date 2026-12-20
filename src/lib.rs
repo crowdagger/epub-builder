@@ -47,7 +47,7 @@
 //!     let mut builder = EpubBuilder::new(ZipLibrary::new()?)?;
 //!     // Set some metadata
 //!     builder
-//!         .metadata(Metadatakey::Author, "Joan Doe")?
+//!         .metadata(MetadataKey::Author, "Joan Doe")?
 //!         .metadata(MetadataKey::Title, "Dummy Book <T>")?
 //!         // Set the stylesheet (create a "stylesheet.css" file in EPUB that is used by some generated files)
 //!         .stylesheet(dummy_css.as_bytes())?
